@@ -1,0 +1,10 @@
+---
+alwaysApply: true
+globs: 
+description: Mentora PRD
+---
+
+-The following documentation includes all features and requirements for the Mentora project.Keep this doc in memory and stay aligned throughout development.
+
+@mentora_all_documentation.md
+
