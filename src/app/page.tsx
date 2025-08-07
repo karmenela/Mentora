@@ -1,9 +1,28 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { APP_NAME, APP_DESCRIPTION } from '@/lib/constants';
 import Button from '@/components/common/Button';
+import { useAuth } from '@/contexts/AuthContext';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 export default function HomePage() {
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && user) {
+      router.replace('/dashboard');
+    }
+  }, [user, loading, router]);
+
+  if (loading || user) {
+    // Show nothing while redirecting
+    return null;
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary-lighter via-white to-primary-lighter/30">
       {/* Hero Section */}

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import SignUpForm from '@/components/auth/SignUpForm';
 import LoginForm from '@/components/auth/LoginForm';
+import GoogleSignIn from '@/components/auth/GoogleSignIn';
 
 export default function AuthPage() {
   const router = useRouter();
@@ -82,6 +83,24 @@ export default function AuthPage() {
               <p className="text-neutral-medium">
                 Connect with experienced mentors for college application guidance
               </p>
+            </div>
+
+            {/* Google Sign-In */}
+            <div className="mb-6">
+              <GoogleSignIn 
+                onSuccess={() => console.log('Google sign-in initiated')}
+                onError={(error) => console.error('Google sign-in error:', error)}
+              />
+            </div>
+
+            {/* Divider */}
+            <div className="relative mb-6">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-neutral-light"></div>
+              </div>
+              <div className="relative flex justify-center text-sm">
+                <span className="px-2 bg-white text-neutral-medium">Or continue with email</span>
+              </div>
             </div>
 
             {/* Auth Form */}

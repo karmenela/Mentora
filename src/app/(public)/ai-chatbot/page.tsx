@@ -45,7 +45,7 @@ export default function AIChatbotPage() {
         setIsTyping(false);
         onComplete();
       }
-    }, 30); // Adjust speed here (lower = faster)
+    }, 20); // Adjust speed here (lower = faster)
   };
 
   const handleSendMessage = async (e: React.FormEvent) => {
