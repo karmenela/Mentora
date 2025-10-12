@@ -73,7 +73,7 @@ export default function StudentDashboard() {
       case 'cancelled':
         return 'text-error';
       default:
-        return 'text-neutral-medium';
+        return 'text-text-secondary';
     }
   };
 
@@ -90,6 +90,27 @@ export default function StudentDashboard() {
     }
   };
 
+  // Get user's display name from various sources
+  const getUserDisplayName = () => {
+    if (!user) return 'Student';
+    
+    // Try to get name from user metadata (Google OAuth)
+    const firstName = user.user_metadata?.first_name;
+    const lastName = user.user_metadata?.last_name;
+    const fullName = user.user_metadata?.full_name;
+    
+    if (firstName && lastName) {
+      return `${firstName} ${lastName}`;
+    } else if (fullName) {
+      return fullName;
+    } else if (firstName) {
+      return firstName;
+    }
+    
+    // Fallback to email or generic name
+    return user.email?.split('@')[0] || 'Student';
+  };
+
   if (loading) {
     return (
       <DashboardLayout title="Student Dashboard">
@@ -100,10 +121,12 @@ export default function StudentDashboard() {
     );
   }
 
+  const displayName = getUserDisplayName();
+
   return (
     <DashboardLayout 
       title="Student Dashboard" 
-      subtitle={`Welcome back, ${user?.user_metadata?.first_name || 'Student'}!`}
+      subtitle={`Welcome back, ${displayName}!`}
     >
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -138,14 +161,14 @@ export default function StudentDashboard() {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white rounded-xl shadow-mentora p-6">
-        <h2 className="text-xl font-semibold text-neutral-dark mb-4">Quick Actions</h2>
+      <div className="bg-white rounded-2xl shadow-mentora p-6">
+        <h2 className="text-xl font-semibold text-text-primary mb-4">Quick Actions</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Button
             variant="primary"
             size="lg"
             className="w-full"
-            onClick={() => window.location.href = '/mentors'}
+            onClick={() => window.location.href = '/dashboard/student/mentors'}
           >
             Browse Mentors
           </Button>
@@ -169,9 +192,9 @@ export default function StudentDashboard() {
       </div>
 
       {/* Recent Bookings */}
-      <div className="bg-white rounded-xl shadow-mentora p-6">
+      <div className="bg-white rounded-2xl shadow-mentora p-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-neutral-dark">Recent Bookings</h2>
+          <h2 className="text-xl font-semibold text-text-primary">Recent Bookings</h2>
           <Button
             variant="outline"
             size="sm"
@@ -185,16 +208,16 @@ export default function StudentDashboard() {
           {mockRecentBookings.map((booking) => (
             <div
               key={booking.id}
-              className="flex items-center justify-between p-4 border border-neutral-light rounded-lg hover:bg-neutral-offwhite transition-colors"
+              className="flex items-center justify-between p-4 border border-neutral-light rounded-xl hover:bg-background-secondary transition-colors"
             >
               <div className="flex items-center space-x-4">
                 <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-semibold">
                   {getInitials(booking.mentor_name)}
                 </div>
                 <div>
-                  <p className="font-medium text-neutral-dark">{booking.mentor_name}</p>
-                  <p className="text-sm text-neutral-medium">{booking.specialty}</p>
-                  <p className="text-sm text-neutral-medium">
+                  <p className="font-medium text-text-primary">{booking.mentor_name}</p>
+                  <p className="text-sm text-text-secondary">{booking.specialty}</p>
+                  <p className="text-sm text-text-secondary">
                     {formatDate(booking.date)} at {booking.time}
                   </p>
                 </div>
@@ -203,7 +226,7 @@ export default function StudentDashboard() {
                 <p className={`font-medium ${getStatusColor(booking.status)}`}>
                   {getStatusText(booking.status)}
                 </p>
-                <p className="text-sm text-neutral-medium">${booking.amount}</p>
+                <p className="text-sm text-text-secondary">${booking.amount}</p>
               </div>
             </div>
           ))}
@@ -211,19 +234,19 @@ export default function StudentDashboard() {
       </div>
 
       {/* Profile Completion */}
-      <div className="bg-white rounded-xl shadow-mentora p-6">
-        <h2 className="text-xl font-semibold text-neutral-dark mb-4">Profile Completion</h2>
+      <div className="bg-white rounded-2xl shadow-mentora p-6">
+        <h2 className="text-xl font-semibold text-text-primary mb-4">Profile Completion</h2>
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-neutral-dark">Basic Information</span>
+            <span className="text-text-primary">Basic Information</span>
             <span className="text-success">✓ Complete</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-neutral-dark">Academic Goals</span>
+            <span className="text-text-primary">Academic Goals</span>
             <span className="text-warning">⚠ Needs Update</span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-neutral-dark">Profile Picture</span>
+            <span className="text-text-primary">Profile Picture</span>
             <span className="text-error">✗ Missing</span>
           </div>
         </div>

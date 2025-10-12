@@ -9,41 +9,31 @@ import { User, Mentor } from '@/types';
 
 // Mock data for development
 const mockMentorStats = {
-  totalEarnings: 1250,
-  thisMonthEarnings: 320,
-  totalSessions: 25,
-  upcomingSessions: 3,
+  totalSessions: 12,
+  completedSessions: 10,
+  upcomingSessions: 2,
+  totalEarnings: 450,
   averageRating: 4.8,
-  totalStudents: 18,
 };
 
-const mockUpcomingSessions = [
+const mockRecentSessions = [
   {
     id: '1',
     student_name: 'Alex Johnson',
-    specialty: 'College Applications',
-    date: '2024-01-22',
-    time: '15:00',
-    duration: 60,
-    amount: 75,
+    date: '2024-01-15',
+    time: '14:00',
+    status: 'completed',
+    amount: 50,
+    rating: 5,
   },
   {
     id: '2',
-    student_name: 'Maria Garcia',
-    specialty: 'Essay Writing',
-    date: '2024-01-23',
-    time: '14:00',
-    duration: 45,
-    amount: 60,
-  },
-  {
-    id: '3',
-    student_name: 'David Kim',
-    specialty: 'SAT Prep',
-    date: '2024-01-24',
+    student_name: 'Sarah Chen',
+    date: '2024-01-20',
     time: '16:00',
-    duration: 90,
-    amount: 90,
+    status: 'upcoming',
+    amount: 60,
+    rating: null,
   },
 ];
 
@@ -75,12 +65,51 @@ export default function MentorDashboard() {
     });
   };
 
-  const formatTime = (timeString: string) => {
-    return new Date(`2000-01-01T${timeString}`).toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true,
-    });
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'completed':
+        return 'text-success';
+      case 'upcoming':
+        return 'text-primary';
+      case 'cancelled':
+        return 'text-error';
+      default:
+        return 'text-text-secondary';
+    }
+  };
+
+  const getStatusText = (status: string) => {
+    switch (status) {
+      case 'completed':
+        return 'Completed';
+      case 'upcoming':
+        return 'Upcoming';
+      case 'cancelled':
+        return 'Cancelled';
+      default:
+        return status;
+    }
+  };
+
+  // Get user's display name from various sources
+  const getUserDisplayName = () => {
+    if (!user) return 'Mentor';
+    
+    // Try to get name from user metadata (Google OAuth)
+    const firstName = user.user_metadata?.first_name;
+    const lastName = user.user_metadata?.last_name;
+    const fullName = user.user_metadata?.full_name;
+    
+    if (firstName && lastName) {
+      return `${firstName} ${lastName}`;
+    } else if (fullName) {
+      return fullName;
+    } else if (firstName) {
+      return firstName;
+    }
+    
+    // Fallback to email or generic name
+    return user.email?.split('@')[0] || 'Mentor';
   };
 
   if (loading) {
@@ -93,46 +122,81 @@ export default function MentorDashboard() {
     );
   }
 
+  const displayName = getUserDisplayName();
+
   return (
     <DashboardLayout 
       title="Mentor Dashboard" 
-      subtitle={`Welcome back, ${user?.user_metadata?.first_name || 'Mentor'}!`}
+      subtitle={`Welcome back, ${displayName}!`}
     >
       {/* Stats Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <DashboardCard
-          title="Total Earnings"
-          value={`$${mockMentorStats.totalEarnings}`}
+          title="Total Sessions"
+          value={mockMentorStats.totalSessions}
           subtitle="All time"
-          icon={<span className="text-xl">💰</span>}
-          color="success"
-        />
-        <DashboardCard
-          title="This Month"
-          value={`$${mockMentorStats.thisMonthEarnings}`}
-          subtitle="January 2024"
-          icon={<span className="text-xl">📈</span>}
+          icon={<span className="text-xl">📅</span>}
           color="primary"
         />
         <DashboardCard
-          title="Total Sessions"
-          value={mockMentorStats.totalSessions}
-          subtitle="Completed"
+          title="Completed Sessions"
+          value={mockMentorStats.completedSessions}
+          subtitle="This month"
           icon={<span className="text-xl">✅</span>}
+          color="success"
+        />
+        <DashboardCard
+          title="Upcoming Sessions"
+          value={mockMentorStats.upcomingSessions}
+          subtitle="Next 7 days"
+          icon={<span className="text-xl">⏰</span>}
           color="info"
         />
         <DashboardCard
-          title="Average Rating"
-          value={mockMentorStats.averageRating}
-          subtitle="out of 5.0"
-          icon={<span className="text-xl">⭐</span>}
+          title="Total Earnings"
+          value={`$${mockMentorStats.totalEarnings}`}
+          subtitle="This month"
+          icon={<span className="text-xl">💰</span>}
           color="warning"
         />
       </div>
 
+      {/* Rating Display */}
+      <div className="bg-white rounded-2xl shadow-mentora p-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-xl font-semibold text-text-primary mb-2">Your Rating</h2>
+            <div className="flex items-center space-x-2">
+              <div className="flex">
+                {[...Array(5)].map((_, i) => (
+                  <svg
+                    key={i}
+                    className={`w-5 h-5 ${
+                      i < Math.floor(mockMentorStats.averageRating)
+                        ? 'text-yellow-400'
+                        : 'text-gray-300'
+                    }`}
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                  </svg>
+                ))}
+              </div>
+              <span className="text-lg font-semibold text-text-primary">
+                {mockMentorStats.averageRating}/5.0
+              </span>
+            </div>
+          </div>
+          <div className="text-right">
+            <p className="text-sm text-text-secondary">Based on {mockMentorStats.completedSessions} reviews</p>
+          </div>
+        </div>
+      </div>
+
       {/* Quick Actions */}
-      <div className="bg-white rounded-xl shadow-mentora p-6">
-        <h2 className="text-xl font-semibold text-neutral-dark mb-4">Quick Actions</h2>
+      <div className="bg-white rounded-2xl shadow-mentora p-6">
+        <h2 className="text-xl font-semibold text-text-primary mb-4">Quick Actions</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Button
             variant="primary"
@@ -140,7 +204,7 @@ export default function MentorDashboard() {
             className="w-full"
             onClick={() => window.location.href = '/dashboard/mentor/availability'}
           >
-            Manage Availability
+            Set Availability
           </Button>
           <Button
             variant="outline"
@@ -161,138 +225,95 @@ export default function MentorDashboard() {
         </div>
       </div>
 
-      {/* Upcoming Sessions */}
-      <div className="bg-white rounded-xl shadow-mentora p-6">
+      {/* Recent Sessions */}
+      <div className="bg-white rounded-2xl shadow-mentora p-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-neutral-dark">Upcoming Sessions</h2>
+          <h2 className="text-xl font-semibold text-text-primary">Recent Sessions</h2>
           <Button
             variant="outline"
             size="sm"
-            onClick={() => window.location.href = '/dashboard/mentor/sessions'}
+            onClick={() => window.location.href = '/dashboard/mentor/bookings'}
           >
             View All
           </Button>
         </div>
         
         <div className="space-y-4">
-          {mockUpcomingSessions.map((session) => (
+          {mockRecentSessions.map((session) => (
             <div
               key={session.id}
-              className="flex items-center justify-between p-4 border border-neutral-light rounded-lg hover:bg-neutral-offwhite transition-colors"
+              className="flex items-center justify-between p-4 border border-neutral-light rounded-xl hover:bg-background-secondary transition-colors"
             >
               <div className="flex items-center space-x-4">
                 <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-semibold">
                   {getInitials(session.student_name)}
                 </div>
                 <div>
-                  <p className="font-medium text-neutral-dark">{session.student_name}</p>
-                  <p className="text-sm text-neutral-medium">{session.specialty}</p>
-                  <p className="text-sm text-neutral-medium">
-                    {formatDate(session.date)} at {formatTime(session.time)} ({session.duration} min)
+                  <p className="font-medium text-text-primary">{session.student_name}</p>
+                  <p className="text-sm text-text-secondary">
+                    {formatDate(session.date)} at {session.time}
                   </p>
+                  {session.rating && (
+                    <div className="flex items-center space-x-1">
+                      <span className="text-sm text-text-secondary">Rating:</span>
+                      <div className="flex">
+                        {[...Array(5)].map((_, i) => (
+                          <svg
+                            key={i}
+                            className={`w-3 h-3 ${
+                              i < session.rating! ? 'text-yellow-400' : 'text-gray-300'
+                            }`}
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                          </svg>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="text-right">
-                <p className="font-medium text-success">${session.amount}</p>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => window.location.href = `/dashboard/mentor/sessions/${session.id}`}
-                >
-                  View Details
-                </Button>
+                <p className={`font-medium ${getStatusColor(session.status)}`}>
+                  {getStatusText(session.status)}
+                </p>
+                <p className="text-sm text-text-secondary">${session.amount}</p>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Recent Activity */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Recent Reviews */}
-        <div className="bg-white rounded-xl shadow-mentora p-6">
-          <h2 className="text-xl font-semibold text-neutral-dark mb-4">Recent Reviews</h2>
-          <div className="space-y-4">
-            <div className="flex items-start space-x-3">
-              <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-semibold">
-                A
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center space-x-2 mb-1">
-                  <span className="font-medium text-neutral-dark">Alex Johnson</span>
-                  <div className="flex text-yellow-400">
-                    {[...Array(5)].map((_, i) => (
-                      <span key={i} className={i < 5 ? 'text-yellow-400' : 'text-neutral-light'}>
-                        ★
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <p className="text-sm text-neutral-medium">
-                  "Dr. Johnson was incredibly helpful with my college application strategy. Highly recommend!"
-                </p>
-                <p className="text-xs text-neutral-medium mt-1">2 days ago</p>
-              </div>
-            </div>
-            
-            <div className="flex items-start space-x-3">
-              <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-semibold">
-                M
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center space-x-2 mb-1">
-                  <span className="font-medium text-neutral-dark">Maria Garcia</span>
-                  <div className="flex text-yellow-400">
-                    {[...Array(5)].map((_, i) => (
-                      <span key={i} className={i < 4 ? 'text-yellow-400' : 'text-neutral-light'}>
-                        ★
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <p className="text-sm text-neutral-medium">
-                  "Great feedback on my essay structure and content. Very knowledgeable!"
-                </p>
-                <p className="text-xs text-neutral-medium mt-1">1 week ago</p>
-              </div>
-            </div>
+      {/* Profile Completion */}
+      <div className="bg-white rounded-2xl shadow-mentora p-6">
+        <h2 className="text-xl font-semibold text-text-primary mb-4">Profile Completion</h2>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-text-primary">Basic Information</span>
+            <span className="text-success">✓ Complete</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-text-primary">Specialties</span>
+            <span className="text-warning">⚠ Needs Update</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-text-primary">Resume</span>
+            <span className="text-error">✗ Missing</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-text-primary">Availability</span>
+            <span className="text-warning">⚠ Needs Setup</span>
           </div>
         </div>
-
-        {/* Profile Completion */}
-        <div className="bg-white rounded-xl shadow-mentora p-6">
-          <h2 className="text-xl font-semibold text-neutral-dark mb-4">Profile Completion</h2>
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-neutral-dark">Basic Information</span>
-              <span className="text-success">✓ Complete</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-neutral-dark">Expertise Areas</span>
-              <span className="text-success">✓ Complete</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-neutral-dark">Availability</span>
-              <span className="text-warning">⚠ Needs Update</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-neutral-dark">Profile Picture</span>
-              <span className="text-error">✗ Missing</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-neutral-dark">Verification</span>
-              <span className="text-success">✓ Verified</span>
-            </div>
-          </div>
-          <Button
-            variant="primary"
-            size="sm"
-            className="mt-4"
-            onClick={() => window.location.href = '/dashboard/mentor/profile'}
-          >
-            Complete Profile
-          </Button>
-        </div>
+        <Button
+          variant="primary"
+          size="sm"
+          className="mt-4"
+          onClick={() => window.location.href = '/dashboard/mentor/profile'}
+        >
+          Complete Profile
+        </Button>
       </div>
     </DashboardLayout>
   );

@@ -88,7 +88,7 @@ const Navbar: React.FC<NavbarProps> = () => {
                     Sign In
                   </Button>
                 </Link>
-                <Link href="/auth">
+                <Link href="/auth?mode=signup">
                   <Button size="sm">
                     Get Started
                   </Button>
@@ -179,7 +179,7 @@ const Navbar: React.FC<NavbarProps> = () => {
                       Sign In
                     </Button>
                   </Link>
-                  <Link href="/auth">
+                  <Link href="/auth?mode=signup">
                     <Button size="sm" className="w-full">
                       Get Started
                     </Button>

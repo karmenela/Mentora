@@ -104,13 +104,13 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignUp }) => {
       <div className="w-full max-w-md mx-auto">
         <div className="bg-white rounded-lg shadow-mentora-lg p-8">
           <div className="text-center mb-8">
-            <h2 className="text-3xl font-bold text-neutral-dark mb-2">Reset Password</h2>
-            <p className="text-neutral-medium">Enter your email to receive a reset link</p>
+            <h2 className="text-3xl font-bold text-text-primary mb-2">Reset Password</h2>
+            <p className="text-text-secondary">Enter your email to receive a reset link</p>
           </div>
 
           <form onSubmit={handleResetPassword} className="space-y-6">
             <div>
-              <label htmlFor="resetEmail" className="block text-sm font-medium text-neutral-dark mb-2">
+              <label htmlFor="resetEmail" className="block text-sm font-medium text-text-primary mb-2">
                 Email Address
               </label>
               <input
@@ -164,13 +164,13 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignUp }) => {
     <div className="w-full max-w-md mx-auto">
       <div className="bg-white rounded-lg shadow-mentora-lg p-8">
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold text-neutral-dark mb-2">Welcome Back</h2>
-          <p className="text-neutral-medium">Sign in to your Mentora account</p>
+          <h2 className="text-3xl font-bold text-text-primary mb-2">Welcome Back</h2>
+          <p className="text-text-secondary">Sign in to your Mentora account</p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-6">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-neutral-dark mb-2">
+            <label htmlFor="email" className="block text-sm font-medium text-text-primary mb-2">
               Email Address
             </label>
             <input
@@ -185,7 +185,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignUp }) => {
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-neutral-dark mb-2">
+            <label htmlFor="password" className="block text-sm font-medium text-text-primary mb-2">
               Password
             </label>
             <input
@@ -225,7 +225,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSwitchToSignUp }) => {
             </button>
             
             <div className="border-t border-neutral-light pt-4">
-              <p className="text-neutral-medium">
+              <p className="text-text-secondary">
                 Don't have an account?{' '}
                 <button
                   type="button"

@@ -1,173 +1,94 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
-import { APP_NAME, APP_DESCRIPTION } from '@/lib/constants';
-import Button from '@/components/common/Button';
-import { useAuth } from '@/contexts/AuthContext';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
 
 export default function HomePage() {
-  const { user, loading } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!loading && user) {
-      router.replace('/dashboard');
-    }
-  }, [user, loading, router]);
-
-  if (loading || user) {
-    // Show nothing while redirecting
-    return null;
-  }
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-lighter via-white to-primary-lighter/30">
+    <div className="min-h-screen bg-gradient-soft">
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <div className="space-y-8">
-              {/* Trust Badge */}
-              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                </svg>
-                Trusted by 10,000+ students
-              </div>
+      <section className="relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0">
+          <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary/5 rounded-full blur-3xl"></div>
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-accent/10 rounded-full blur-3xl"></div>
+        </div>
 
-              {/* Main Headline */}
-              <h1 className="text-4xl lg:text-6xl font-bold text-neutral-dark leading-tight">
-                Your Future Starts With the{' '}
-                <span className="text-primary-light">Right</span>{' '}
-                <span className="text-primary">Mentor</span>
-              </h1>
-
-              {/* Description */}
-              <p className="text-lg lg:text-xl text-neutral-medium leading-relaxed max-w-lg">
-                Connect with top university students and graduates who'll guide you through every step of your college admissions journey. From essays to interviews, we've got you covered.
-              </p>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/auth">
-                  <Button size="lg" className="text-lg px-8 py-4 shadow-mentora-lg">
-                    Get Started →
-                  </Button>
-                </Link>
-                <Link href="/ai-chatbot">
-                  <Button variant="outline" size="lg" className="text-lg px-8 py-4">
-                    <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                    </svg>
-                    Meet the AI
-                  </Button>
-                </Link>
-              </div>
-
-              {/* Browse Mentors Link */}
-              <div className="pt-4">
-                <Link href="/student/mentors" className="inline-flex items-center gap-2 text-primary hover:text-primary-light transition-colors font-medium">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                  </svg>
-                  Browse Mentors
-                </Link>
-              </div>
-
-              {/* Stats */}
-              <div className="grid grid-cols-3 gap-8 pt-8 border-t border-neutral-light/50">
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-neutral-dark">4.9/5</div>
-                  <div className="text-sm text-neutral-medium">Average Rating</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-neutral-dark">500+</div>
-                  <div className="text-sm text-neutral-medium">Expert Mentors</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-neutral-dark">95%</div>
-                  <div className="text-sm text-neutral-medium">Success Rate</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Content - Hero Image */}
-            <div className="relative">
-              <div className="relative rounded-2xl overflow-hidden shadow-mentora-lg">
-                <div className="aspect-[4/3] relative">
-                  <img 
-                    src="/images/campus.jpg" 
-                    alt="University campus with students walking toward academic buildings" 
-                    className="w-full h-full object-cover"
-                  />
-                  {/* Overlay for better text readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-                </div>
-              </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
+          <div className="text-center">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-text-primary mb-6">
+              Your College Journey
+              <span className="text-gradient block">Starts Here</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-text-secondary max-w-3xl mx-auto mb-8 leading-relaxed">
+              Connect with experienced mentors who've been where you are. Get personalized guidance, 
+              expert advice, and the support you need to succeed in your college applications.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Link href="/auth?mode=signup">
+                <button className="btn-primary text-lg px-8 py-4">
+                  Get Started Today
+                </button>
+              </Link>
+              <Link href="/auth">
+                <button className="btn-outline text-lg px-8 py-4">
+                  Sign In
+                </button>
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-white border-t border-neutral-light/50">
+      <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-neutral-dark mb-4">
-              Why Choose {APP_NAME}?
+            <h2 className="text-4xl font-bold text-text-primary mb-4">
+              Why Choose Mentora?
             </h2>
-            <p className="text-lg text-neutral-medium max-w-2xl mx-auto">
-              We make college counseling accessible, affordable, and personalized for every student.
+            <p className="text-xl text-text-secondary max-w-2xl mx-auto">
+              We combine human expertise with AI-powered tools to give you the best possible guidance
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {/* Feature 1 */}
-            <div className="text-center p-8 rounded-xl bg-primary-lighter/20 border border-primary-lighter/30 shadow-mentora hover:shadow-mentora-lg transition-all duration-300">
-              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            <div className="card-hover text-center group">
+              <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-primary/20 transition-all duration-300">
+                <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-neutral-dark mb-2">
-                Expert Mentors
-              </h3>
-              <p className="text-neutral-medium">
-                Connect with college graduates and current students who've successfully navigated the application process.
+              <h3 className="text-2xl font-semibold text-text-primary mb-4">Expert Mentors</h3>
+              <p className="text-text-secondary leading-relaxed">
+                Connect with college graduates and professionals who've successfully navigated the application process
               </p>
             </div>
 
             {/* Feature 2 */}
-            <div className="text-center p-8 rounded-xl bg-primary-lighter/20 border border-primary-lighter/30 shadow-mentora hover:shadow-mentora-lg transition-all duration-300">
-              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            <div className="card-hover text-center group">
+              <div className="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-secondary/20 transition-all duration-300">
+                <svg className="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-neutral-dark mb-2">
-                AI-Powered Guidance
-              </h3>
-              <p className="text-neutral-medium">
-                Get instant answers to your college application questions with our specialized AI chatbot.
+              <h3 className="text-2xl font-semibold text-text-primary mb-4">Flexible Scheduling</h3>
+              <p className="text-text-secondary leading-relaxed">
+                Book sessions that fit your schedule. Available 24/7 with our AI assistant and flexible mentor hours
               </p>
             </div>
 
             {/* Feature 3 */}
-            <div className="text-center p-8 rounded-xl bg-primary-lighter/20 border border-primary-lighter/30 shadow-mentora hover:shadow-mentora-lg transition-all duration-300">
-              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+            <div className="card-hover text-center group">
+              <div className="w-16 h-16 bg-accent/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-accent/30 transition-all duration-300">
+                <svg className="w-8 h-8 text-accent-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-neutral-dark mb-2">
-                Affordable Pricing
-              </h3>
-              <p className="text-neutral-medium">
-                Quality guidance at a fraction of traditional counseling costs, starting at just $5 per session.
+              <h3 className="text-2xl font-semibold text-text-primary mb-4">AI-Powered Support</h3>
+              <p className="text-text-secondary leading-relaxed">
+                Get instant answers to your questions with our intelligent AI assistant, available anytime
               </p>
             </div>
           </div>
@@ -175,54 +96,59 @@ export default function HomePage() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-20 bg-neutral-offwhite border-t border-neutral-light/50">
+      <section className="py-20 bg-gradient-soft">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-neutral-dark mb-4">
+            <h2 className="text-4xl font-bold text-text-primary mb-4">
               How It Works
             </h2>
-            <p className="text-lg text-neutral-medium max-w-2xl mx-auto">
-              Get started in three simple steps
+            <p className="text-xl text-text-secondary max-w-2xl mx-auto">
+              Getting started is easy. Follow these simple steps to begin your college application journey
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-4 gap-8">
             {/* Step 1 */}
-            <div className="text-center p-6 rounded-xl bg-white shadow-mentora hover:shadow-mentora-lg transition-all duration-300">
-              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg">
+            <div className="text-center">
+              <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">
                 1
               </div>
-              <h3 className="text-xl font-semibold text-neutral-dark mb-2">
-                Sign Up & Choose Your Role
-              </h3>
-              <p className="text-neutral-medium">
-                Create your account as a student seeking guidance or a mentor offering expertise.
+              <h3 className="text-xl font-semibold text-text-primary mb-3">Create Account</h3>
+              <p className="text-text-secondary">
+                Sign up with your Google account or email to get started
               </p>
             </div>
 
             {/* Step 2 */}
-            <div className="text-center p-6 rounded-xl bg-white shadow-mentora hover:shadow-mentora-lg transition-all duration-300">
-              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg">
+            <div className="text-center">
+              <div className="w-20 h-20 bg-secondary rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">
                 2
               </div>
-              <h3 className="text-xl font-semibold text-neutral-dark mb-2">
-                Browse & Connect
-              </h3>
-              <p className="text-neutral-medium">
-                Students can browse mentor profiles, read reviews, and book sessions. Mentors set their availability and rates.
+              <h3 className="text-xl font-semibold text-text-primary mb-3">Choose Your Role</h3>
+              <p className="text-text-secondary">
+                Select whether you're a student seeking guidance or a mentor offering help
               </p>
             </div>
 
             {/* Step 3 */}
-            <div className="text-center p-6 rounded-xl bg-white shadow-mentora hover:shadow-mentora-lg transition-all duration-300">
-              <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl font-bold shadow-lg">
+            <div className="text-center">
+              <div className="w-20 h-20 bg-accent-dark rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">
                 3
               </div>
-              <h3 className="text-xl font-semibold text-neutral-dark mb-2">
-                Get Guidance & Grow
-              </h3>
-              <p className="text-neutral-medium">
-                Attend your session, get personalized advice, and take confident steps toward your college goals.
+              <h3 className="text-xl font-semibold text-text-primary mb-3">Connect & Learn</h3>
+              <p className="text-text-secondary">
+                Browse mentors, book sessions, or chat with our AI assistant
+              </p>
+            </div>
+
+            {/* Step 4 */}
+            <div className="text-center">
+              <div className="w-20 h-20 bg-primary-dark rounded-full flex items-center justify-center mx-auto mb-6 text-white text-2xl font-bold">
+                4
+              </div>
+              <h3 className="text-xl font-semibold text-text-primary mb-3">Succeed Together</h3>
+              <p className="text-text-secondary">
+                Get the guidance you need to ace your college applications
               </p>
             </div>
           </div>
@@ -230,66 +156,69 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-primary border-t border-primary-light/30">
+      <section className="py-20 bg-gradient-primary text-white">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+          <h2 className="text-4xl font-bold mb-6">
             Ready to Start Your College Journey?
           </h2>
-          <p className="text-xl text-primary-lighter mb-8">
-            Join thousands of students who've found their path to success with {APP_NAME}.
+          <p className="text-xl mb-8 opacity-90">
+            Join thousands of students who are already getting the guidance they need to succeed
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/auth">
-              <Button variant="secondary" size="lg" className="text-lg px-8 py-4 shadow-mentora-lg">
-                Join as Student
-              </Button>
+            <Link href="/auth?mode=signup">
+              <button className="bg-white text-primary px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-50 transition-all duration-200 shadow-lg hover:shadow-xl">
+                Get Started Free
+              </button>
             </Link>
             <Link href="/auth">
-              <Button variant="outline" size="lg" className="text-lg px-8 py-4 border-white text-white hover:bg-white hover:text-primary shadow-mentora-lg">
-                Become a Mentor
-              </Button>
+              <button className="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white hover:text-primary transition-all duration-200">
+                Sign In
+              </button>
             </Link>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-neutral-dark text-white py-12 border-t border-neutral-medium/30">
+      <footer className="bg-text-primary text-white py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-8">
             <div>
-              <h3 className="text-2xl font-bold text-primary mb-4">{APP_NAME}</h3>
-              <p className="text-neutral-light">
-                {APP_DESCRIPTION}
+              <img src="/images/mentora_logo.png" alt="Mentora Logo" className="h-16 w-auto mb-4" />
+              <p className="text-gray-300">
+                Empowering students to achieve their college dreams through expert guidance and AI-powered support.
               </p>
             </div>
             <div>
-              <h4 className="text-lg font-semibold mb-4">For Students</h4>
-              <ul className="space-y-2 text-neutral-light">
-                <li><Link href="/student/mentors" className="hover:text-white transition-colors">Find Mentors</Link></li>
-                <li><Link href="/ai-chatbot" className="hover:text-white transition-colors">AI Chat</Link></li>
-                <li><Link href="/about" className="hover:text-white transition-colors">How It Works</Link></li>
+              <h3 className="text-lg font-semibold mb-4">For Students</h3>
+              <ul className="space-y-2 text-gray-300">
+                <li><a href="#" className="hover:text-white transition-colors">Find Mentors</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Book Sessions</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">AI Chat</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Resources</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-lg font-semibold mb-4">For Mentors</h4>
-              <ul className="space-y-2 text-neutral-light">
-                <li><Link href="/auth" className="hover:text-white transition-colors">Become a Mentor</Link></li>
-                <li><Link href="/about" className="hover:text-white transition-colors">Mentor Guidelines</Link></li>
-                <li><Link href="/contact" className="hover:text-white transition-colors">Support</Link></li>
+              <h3 className="text-lg font-semibold mb-4">For Mentors</h3>
+              <ul className="space-y-2 text-gray-300">
+                <li><a href="#" className="hover:text-white transition-colors">Become a Mentor</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Set Availability</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Earnings</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Support</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="text-lg font-semibold mb-4">Company</h4>
-              <ul className="space-y-2 text-neutral-light">
-                <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
-                <li><Link href="/contact" className="hover:text-white transition-colors">Contact</Link></li>
-                <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
+              <h3 className="text-lg font-semibold mb-4">Company</h3>
+              <ul className="space-y-2 text-gray-300">
+                <li><a href="#" className="hover:text-white transition-colors">About Us</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
+                <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-neutral-medium mt-8 pt-8 text-center text-neutral-light">
-            <p>&copy; 2024 {APP_NAME}. All rights reserved.</p>
+          <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+            <p>&copy; 2024 Mentora. All rights reserved.</p>
           </div>
         </div>
       </footer>

@@ -31,6 +31,7 @@ export interface Mentor {
   hourly_rate_usd_cents: number;
   average_rating?: number;
   is_active: boolean;
+  availability_status: 'available' | 'busy' | 'away';
   created_at: string;
   updated_at: string;
   specialties?: Specialty[];
@@ -191,6 +192,8 @@ export interface MentorFilters {
   minRating?: number;
   maxPrice?: number;
   availability?: string;
+  university?: string[];
+  subject?: string[];
 }
 
 // Constants

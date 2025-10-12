@@ -14,67 +14,51 @@ export default function AuthCallback() {
       try {
         // Get the authorization code from URL parameters
         const code = searchParams.get('code');
-        const error = searchParams.get('error');
+        const errorParam = searchParams.get('error');
         const errorDescription = searchParams.get('error_description');
 
-        console.log('Auth callback params:', { code: !!code, error, errorDescription });
-
-        // If no code and no error, we're not in an OAuth flow - redirect to dashboard
-        if (!code && !error) {
-          console.log('No OAuth parameters found, redirecting to dashboard');
-          router.push('/dashboard');
-          return;
-        }
-
-        if (error) {
-          console.error('OAuth error:', error, errorDescription);
+        // Handle error from auth provider
+        if (errorParam) {
+          console.error('Auth error:', errorParam, errorDescription);
           setError(errorDescription || 'Authentication failed');
           setTimeout(() => {
-            router.push('/dashboard');
+            router.push('/auth');
           }, 3000);
           return;
         }
 
+        // If no code, redirect to dashboard (user might already be authenticated)
         if (!code) {
-          console.error('No authorization code received');
-          setError('No authorization code received');
-          setTimeout(() => {
-            router.push('/dashboard');
-          }, 3000);
+          router.push('/dashboard');
           return;
         }
 
         // Exchange the authorization code for a session
         const { data, error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
 
-        console.log('Session exchange result:', { data: !!data, error: exchangeError });
-
         if (exchangeError) {
           console.error('Session exchange error:', exchangeError);
           setError(exchangeError.message);
           setTimeout(() => {
-            router.push('/dashboard');
+            router.push('/auth');
           }, 3000);
           return;
         }
 
         if (data?.user) {
-          console.log('Authentication successful:', data.user);
-          
-          // Redirect to dashboard (which will route to appropriate role-based dashboard)
+          // Successfully authenticated, redirect to dashboard
           router.push('/dashboard');
         } else {
-          console.error('No user data received');
-          setError('No user data received');
+          setError('Authentication failed');
           setTimeout(() => {
-            router.push('/dashboard');
+            router.push('/auth');
           }, 3000);
         }
       } catch (err) {
         console.error('Unexpected error during auth callback:', err);
         setError('An unexpected error occurred');
         setTimeout(() => {
-          router.push('/dashboard');
+          router.push('/auth');
         }, 3000);
       }
     };
@@ -83,9 +67,9 @@ export default function AuthCallback() {
   }, [searchParams, router]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-lighter to-white flex items-center justify-center">
+    <div className="min-h-screen bg-background flex items-center justify-center">
       <div className="max-w-md w-full mx-auto p-8">
-        <div className="bg-white rounded-xl shadow-mentora p-8 text-center">
+        <div className="bg-white rounded-2xl shadow-mentora p-8 text-center">
           {error ? (
             <>
               <div className="w-16 h-16 bg-error rounded-full flex items-center justify-center mx-auto mb-4">
@@ -93,17 +77,17 @@ export default function AuthCallback() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </div>
-              <h2 className="text-2xl font-bold text-neutral-dark mb-2">Authentication Failed</h2>
-              <p className="text-neutral-medium mb-6">{error}</p>
-              <p className="text-sm text-neutral-medium">Redirecting to dashboard...</p>
+              <h2 className="text-2xl font-bold text-text-primary mb-2">Authentication Failed</h2>
+              <p className="text-text-secondary mb-6">{error}</p>
+              <p className="text-sm text-text-secondary">Redirecting to login...</p>
             </>
           ) : (
             <>
               <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
               </div>
-              <h2 className="text-2xl font-bold text-neutral-dark mb-2">Completing Authentication</h2>
-              <p className="text-neutral-medium mb-6">Please wait while we complete your sign-in...</p>
+              <h2 className="text-2xl font-bold text-text-primary mb-2">Completing Authentication</h2>
+              <p className="text-text-secondary mb-6">Please wait while we complete your sign-in...</p>
               <div className="flex justify-center space-x-2">
                 <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
                 <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
@@ -115,4 +99,5 @@ export default function AuthCallback() {
       </div>
     </div>
   );
-} 
+}
+

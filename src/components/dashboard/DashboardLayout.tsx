@@ -22,11 +22,11 @@ export default function DashboardLayout({ children, title, subtitle }: Dashboard
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-primary-lighter to-white">
+      <div className="min-h-screen bg-background">
         <div className="flex items-center justify-center min-h-screen">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-            <p className="text-neutral-medium">Loading your dashboard...</p>
+            <p className="text-text-secondary">Loading your dashboard...</p>
           </div>
         </div>
       </div>
@@ -38,13 +38,13 @@ export default function DashboardLayout({ children, title, subtitle }: Dashboard
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-lighter to-white">
+    <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Dashboard Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-neutral-dark mb-2">{title}</h1>
+          <h1 className="text-3xl font-bold text-text-primary mb-2">{title}</h1>
           {subtitle && (
-            <p className="text-lg text-neutral-medium">{subtitle}</p>
+            <p className="text-lg text-text-secondary">{subtitle}</p>
           )}
         </div>
 

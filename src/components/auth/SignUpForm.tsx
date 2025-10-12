@@ -89,7 +89,10 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSwitchToLogin }) => {
         last_name: formData.lastName,
         role: formData.role,
         ...(formData.role === 'student' && { school: formData.school }),
-        ...(formData.role === 'mentor' && { college: formData.college })
+        ...(formData.role === 'mentor' && { 
+          college_graduated: formData.college,
+          college_studying: formData.college 
+        })
       };
 
       const { data, error } = await signUp(formData.email, formData.password, userData);
@@ -118,14 +121,14 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSwitchToLogin }) => {
     <div className="w-full max-w-md mx-auto">
       <div className="bg-white rounded-lg shadow-mentora-lg p-8">
         <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold text-neutral-dark mb-2">Join Mentora</h2>
-          <p className="text-neutral-medium">Create your account to get started</p>
+          <h2 className="text-3xl font-bold text-text-primary mb-2">Join Mentora</h2>
+          <p className="text-text-secondary">Create your account to get started</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Role Selection */}
           <div>
-            <label className="block text-sm font-medium text-neutral-dark mb-3">
+              <label className="block text-sm font-medium text-text-primary mb-3">
               I am a:
             </label>
             <div className="grid grid-cols-2 gap-3">
@@ -159,7 +162,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSwitchToLogin }) => {
           {/* Name Fields */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="firstName" className="block text-sm font-medium text-neutral-dark mb-2">
+              <label htmlFor="firstName" className="block text-sm font-medium text-text-primary mb-2">
                 First Name
               </label>
               <input
@@ -173,7 +176,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSwitchToLogin }) => {
               />
             </div>
             <div>
-              <label htmlFor="lastName" className="block text-sm font-medium text-neutral-dark mb-2">
+              <label htmlFor="lastName" className="block text-sm font-medium text-text-primary mb-2">
                 Last Name
               </label>
               <input
@@ -190,7 +193,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSwitchToLogin }) => {
 
           {/* Email */}
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-neutral-dark mb-2">
+            <label htmlFor="email" className="block text-sm font-medium text-text-primary mb-2">
               Email Address
             </label>
             <input
@@ -207,7 +210,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSwitchToLogin }) => {
           {/* Password Fields */}
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-neutral-dark mb-2">
+              <label htmlFor="password" className="block text-sm font-medium text-text-primary mb-2">
                 Password
               </label>
               <input
@@ -221,7 +224,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSwitchToLogin }) => {
               />
             </div>
             <div>
-              <label htmlFor="confirmPassword" className="block text-sm font-medium text-neutral-dark mb-2">
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-text-primary mb-2">
                 Confirm Password
               </label>
               <input
@@ -239,7 +242,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSwitchToLogin }) => {
           {/* Role-specific fields */}
           {formData.role === 'student' && (
             <div>
-              <label htmlFor="school" className="block text-sm font-medium text-neutral-dark mb-2">
+              <label htmlFor="school" className="block text-sm font-medium text-text-primary mb-2">
                 High School
               </label>
               <input
@@ -256,7 +259,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSwitchToLogin }) => {
 
           {formData.role === 'mentor' && (
             <div>
-              <label htmlFor="college" className="block text-sm font-medium text-neutral-dark mb-2">
+              <label htmlFor="college" className="block text-sm font-medium text-text-primary mb-2">
                 College/University
               </label>
               <input
@@ -297,7 +300,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ onSwitchToLogin }) => {
 
           {/* Login Link */}
           <div className="text-center">
-            <p className="text-neutral-medium">
+            <p className="text-text-secondary">
               Already have an account?{' '}
               <button
                 type="button"

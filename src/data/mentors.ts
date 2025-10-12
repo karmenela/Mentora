@@ -13,6 +13,7 @@ export const mockMentors: Mentor[] = [
     hourly_rate_usd_cents: 2000, // $20/hour
     average_rating: 4.9,
     is_active: true,
+    availability_status: 'available',
     created_at: '2024-01-15T10:00:00Z',
     updated_at: '2024-01-15T10:00:00Z',
     specialties: [
@@ -32,6 +33,7 @@ export const mockMentors: Mentor[] = [
     hourly_rate_usd_cents: 1800, // $18/hour
     average_rating: 4.8,
     is_active: true,
+    availability_status: 'available',
     created_at: '2024-01-16T10:00:00Z',
     updated_at: '2024-01-16T10:00:00Z',
     specialties: [
@@ -51,6 +53,7 @@ export const mockMentors: Mentor[] = [
     hourly_rate_usd_cents: 1500, // $15/hour
     average_rating: 4.7,
     is_active: true,
+    availability_status: 'busy',
     created_at: '2024-01-17T10:00:00Z',
     updated_at: '2024-01-17T10:00:00Z',
     specialties: [
@@ -70,6 +73,7 @@ export const mockMentors: Mentor[] = [
     hourly_rate_usd_cents: 1200, // $12/hour
     average_rating: 4.6,
     is_active: true,
+    availability_status: 'available',
     created_at: '2024-01-18T10:00:00Z',
     updated_at: '2024-01-18T10:00:00Z',
     specialties: [
@@ -89,6 +93,7 @@ export const mockMentors: Mentor[] = [
     hourly_rate_usd_cents: 1600, // $16/hour
     average_rating: 4.9,
     is_active: true,
+    availability_status: 'available',
     created_at: '2024-01-19T10:00:00Z',
     updated_at: '2024-01-19T10:00:00Z',
     specialties: [
@@ -108,6 +113,7 @@ export const mockMentors: Mentor[] = [
     hourly_rate_usd_cents: 1400, // $14/hour
     average_rating: 4.8,
     is_active: true,
+    availability_status: 'available',
     created_at: '2024-01-20T10:00:00Z',
     updated_at: '2024-01-20T10:00:00Z',
     specialties: [
@@ -127,6 +133,7 @@ export const mockMentors: Mentor[] = [
     hourly_rate_usd_cents: 1700, // $17/hour
     average_rating: 4.7,
     is_active: true,
+    availability_status: 'available',
     created_at: '2024-01-21T10:00:00Z',
     updated_at: '2024-01-21T10:00:00Z',
     specialties: [
@@ -146,6 +153,7 @@ export const mockMentors: Mentor[] = [
     hourly_rate_usd_cents: 1000, // $10/hour
     average_rating: 4.9,
     is_active: true,
+    availability_status: 'away',
     created_at: '2024-01-22T10:00:00Z',
     updated_at: '2024-01-22T10:00:00Z',
     specialties: [

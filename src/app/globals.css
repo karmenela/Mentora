@@ -6,10 +6,41 @@
   :root {
     --background: #ffffff;
     --foreground: #1A1A1A;
+    
+    /* New Color Palette */
+    --color-primary: #4DC3C8;
+    --color-primary-light: #7DD3D7;
+    --color-primary-lighter: #A8E2E5;
+    --color-primary-dark: #3BA3A8;
+    --color-primary-darker: #2A8388;
+    
+    --color-secondary: #6A7FDB;
+    --color-secondary-light: #8B9DE2;
+    --color-secondary-lighter: #ACBDE9;
+    --color-secondary-dark: #5A6BC8;
+    --color-secondary-darker: #4A5BB8;
+    
+    --color-background: #F9FAFB;
+    --color-background-secondary: #F3F4F6;
+    --color-background-tertiary: #E5E7EB;
+    
+    --color-text-primary: #1F2937;
+    --color-text-secondary: #6B7280;
+    --color-text-tertiary: #9CA3AF;
+    --color-text-inverse: #FFFFFF;
+    
+    --color-accent: #A7F3D0;
+    --color-accent-light: #BBF7DC;
+    --color-accent-dark: #86EFAC;
+    
+    --color-success: #10B981;
+    --color-warning: #F59E0B;
+    --color-error: #EF4444;
+    --color-info: #3B82F6;
   }
 
   body {
-    background: var(--background);
+    background: linear-gradient(135deg, #E0F2F7 0%, #FFFFFF 50%, #E0F2F7 100%);
     color: var(--foreground);
     font-family: 'Inter', system-ui, sans-serif;
   }
@@ -26,22 +57,91 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #4DD0E1;
+    background: #4DC3C8;
     border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #00ACC1;
+    background: #3BA3A8;
+  }
+  
+  /* Custom button styles */
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-dark transition-all duration-200 shadow-mentora hover:shadow-mentora-lg;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white px-6 py-3 rounded-xl font-semibold hover:bg-secondary-dark transition-all duration-200 shadow-mentora hover:shadow-mentora-lg;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-6 py-3 rounded-xl font-semibold hover:bg-primary hover:text-white transition-all duration-200;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-2xl shadow-mentora border border-neutral-light p-6 hover:shadow-mentora-lg transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply card hover:transform hover:scale-105 hover:shadow-mentora-xl;
+  }
+
+  /* Input styles */
+  .input-field {
+    @apply w-full px-4 py-3 border border-neutral-medium rounded-xl focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 bg-white;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  }
+
+  .gradient-soft {
+    background: linear-gradient(135deg, var(--color-background) 0%, var(--color-background-secondary) 100%);
+  }
+
+  .gradient-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, var(--color-background) 100%);
+  }
+
+  /* Text utilities */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Student-friendly accent colors */
+  .accent-success {
+    @apply bg-accent text-text-primary px-3 py-1 rounded-lg text-sm font-medium;
+  }
+
+  .accent-info {
+    @apply bg-secondary/10 text-secondary px-3 py-1 rounded-lg text-sm font-medium;
+  }
+
+  .accent-warning {
+    @apply bg-warning/10 text-warning px-3 py-1 rounded-lg text-sm font-medium;
+  }
+
+  .accent-error {
+    @apply bg-error/10 text-error px-3 py-1 rounded-lg text-sm font-medium;
   }
 }
 
 @layer utilities {
   /* Custom shadows */
   .shadow-mentora {
-    box-shadow: 0 4px 6px -1px rgba(77, 208, 225, 0.1), 0 2px 4px -1px rgba(77, 208, 225, 0.06);
+    box-shadow: 0 4px 6px -1px rgba(77, 195, 200, 0.1), 0 2px 4px -1px rgba(77, 195, 200, 0.06);
   }
 
   .shadow-mentora-lg {
-    box-shadow: 0 10px 15px -3px rgba(77, 208, 225, 0.1), 0 4px 6px -2px rgba(77, 208, 225, 0.05);
+    box-shadow: 0 10px 15px -3px rgba(77, 195, 200, 0.1), 0 4px 6px -2px rgba(77, 195, 200, 0.05);
+  }
+  
+  .shadow-mentora-xl {
+    box-shadow: 0 20px 25px -5px rgba(77, 195, 200, 0.1), 0 10px 10px -5px rgba(77, 195, 200, 0.04);
   }
 }

@@ -139,10 +139,10 @@ export default function AIChatbotPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-neutral-dark mb-2">
+          <h1 className="text-3xl font-bold text-text-primary mb-2">
             AI College Counselor
           </h1>
-          <p className="text-lg text-neutral-medium">
+          <p className="text-lg text-text-secondary">
             Get instant answers to your college application questions
           </p>
         </div>
@@ -160,12 +160,12 @@ export default function AIChatbotPage() {
                   className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
                     message.is_user_message
                       ? 'bg-primary text-white'
-                      : 'bg-neutral-offwhite text-neutral-dark'
+                      : 'bg-neutral-offwhite text-text-primary'
                   }`}
                 >
                   <p className="text-sm whitespace-pre-wrap">{message.message_content}</p>
                   <p className={`text-xs mt-1 ${
-                    message.is_user_message ? 'text-primary-lighter' : 'text-neutral-medium'
+                    message.is_user_message ? 'text-primary-lighter' : 'text-text-secondary'
                   }`}>
                     {formatTime(message.timestamp)}
                   </p>
@@ -176,12 +176,12 @@ export default function AIChatbotPage() {
             {/* Typing Indicator */}
             {isTyping && (
               <div className="flex justify-start">
-                <div className="max-w-xs lg:max-w-md px-4 py-2 rounded-lg bg-neutral-offwhite text-neutral-dark">
+                <div className="max-w-xs lg:max-w-md px-4 py-2 rounded-lg bg-neutral-offwhite text-text-primary">
                   <p className="text-sm whitespace-pre-wrap">{typingMessage}</p>
                   <div className="flex space-x-1 mt-2">
                     <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce [animation-delay:0.1s]"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce [animation-delay:0.2s]"></div>
                   </div>
                 </div>
               </div>
@@ -189,14 +189,14 @@ export default function AIChatbotPage() {
             
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-neutral-offwhite text-neutral-dark max-w-xs lg:max-w-md px-4 py-2 rounded-lg">
+                <div className="bg-neutral-offwhite text-text-primary max-w-xs lg:max-w-md px-4 py-2 rounded-lg">
                   <div className="flex items-center space-x-2">
                     <div className="flex space-x-1">
                       <div className="w-2 h-2 bg-neutral-medium rounded-full animate-bounce"></div>
-                      <div className="w-2 h-2 bg-neutral-medium rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                      <div className="w-2 h-2 bg-neutral-medium rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                      <div className="w-2 h-2 bg-neutral-medium rounded-full animate-bounce [animation-delay:0.1s]"></div>
+                      <div className="w-2 h-2 bg-neutral-medium rounded-full animate-bounce [animation-delay:0.2s]"></div>
                     </div>
-                    <span className="text-xs text-neutral-medium">AI is thinking...</span>
+                    <span className="text-xs text-text-secondary">AI is thinking...</span>
                   </div>
                 </div>
               </div>
@@ -208,7 +208,7 @@ export default function AIChatbotPage() {
           {/* Suggested Questions */}
           {messages.length === 1 && (
             <div className="px-6 pb-4">
-              <p className="text-sm text-neutral-medium mb-3">Try asking me about:</p>
+              <p className="text-sm text-text-secondary mb-3">Try asking me about:</p>
               <div className="flex flex-wrap gap-2">
                 {suggestedQuestions.map((question, index) => (
                   <button
@@ -239,9 +239,8 @@ export default function AIChatbotPage() {
               <Button
                 type="submit"
                 disabled={!inputMessage.trim() || isLoading}
-                loading={isLoading}
               >
-                Send
+                {isLoading ? 'Sending...' : 'Send'}
               </Button>
             </form>
           </div>
@@ -249,13 +248,13 @@ export default function AIChatbotPage() {
 
         {/* Info Section */}
         <div className="mt-8 bg-white rounded-xl shadow-mentora p-6">
-          <h3 className="text-lg font-semibold text-neutral-dark mb-4">
+          <h3 className="text-lg font-semibold text-text-primary mb-4">
             About Your AI Counselor
           </h3>
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-medium text-neutral-dark mb-2">What I can help with:</h4>
-              <ul className="text-sm text-neutral-medium space-y-1">
+              <h4 className="font-medium text-text-primary mb-2">What I can help with:</h4>
+              <ul className="text-sm text-text-secondary space-y-1">
                 <li>• College application strategies</li>
                 <li>• Essay writing tips and feedback</li>
                 <li>• College selection guidance</li>
@@ -265,8 +264,8 @@ export default function AIChatbotPage() {
               </ul>
             </div>
             <div>
-              <h4 className="font-medium text-neutral-dark mb-2">For personalized guidance:</h4>
-              <p className="text-sm text-neutral-medium mb-3">
+              <h4 className="font-medium text-text-primary mb-2">For personalized guidance:</h4>
+              <p className="text-sm text-text-secondary mb-3">
                 While I can provide general advice, nothing beats personalized guidance from experienced mentors who've been through the process themselves.
               </p>
               <Button variant="outline" size="sm" className="w-full">
