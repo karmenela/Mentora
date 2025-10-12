@@ -3,7 +3,7 @@ interface DashboardCardProps {
   value: string | number;
   subtitle?: string;
   icon?: React.ReactNode;
-  color?: 'primary' | 'success' | 'warning' | 'info';
+  color?: 'primary' | 'secondary';
   onClick?: () => void;
 }
 
@@ -17,9 +17,7 @@ export default function DashboardCard({
 }: DashboardCardProps) {
   const colorClasses = {
     primary: 'bg-primary text-white',
-    success: 'bg-success text-white',
-    warning: 'bg-warning text-white',
-    info: 'bg-info text-white',
+    secondary: 'bg-secondary text-white',
   };
 
   const cardClasses = onClick 
